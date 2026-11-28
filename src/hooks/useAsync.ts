@@ -1,18 +1,12 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 export function useAsync<T>(loader: () => Promise<T>) {
   const [data, setData] = useState<T | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [tick, setTick] = useState(0)
-  const [trackedLoader, setTrackedLoader] = useState(() => loader)
-
-  if (trackedLoader !== loader) {
-    setTrackedLoader(loader)
-    setData(null)
-    setLoading(true)
-    setError(null)
-  }
+  const loaderRef = useRef(loader)
+  loaderRef.current = loader
 
   const reload = useCallback(() => {
     setTick((value) => value + 1)
@@ -20,7 +14,12 @@ export function useAsync<T>(loader: () => Promise<T>) {
 
   useEffect(() => {
     let active = true
-    loader()
+    setLoading(true)
+    setError(null)
+    setData(null)
+
+    loaderRef
+      .current()
       .then((value) => {
         if (!active) return
         setData(value)
@@ -33,6 +32,7 @@ export function useAsync<T>(loader: () => Promise<T>) {
       .finally(() => {
         if (active) setLoading(false)
       })
+
     return () => {
       active = false
     }

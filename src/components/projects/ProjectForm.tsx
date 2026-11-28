@@ -30,20 +30,11 @@ export function ProjectForm({ onClose, onCreated }: { onClose: () => void; onCre
       start_Date: start ? toApiDate(start) : null,
       end_Date: end ? toApiDate(end) : null,
     }
-    // #region agent log
-    fetch('http://127.0.0.1:7521/ingest/e15d7e41-4d5a-409d-8114-fde84331ac9b',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'dc6f79'},body:JSON.stringify({sessionId:'dc6f79',runId:'post-fix',hypothesisId:'C',location:'ProjectForm.tsx:onSubmit',message:'create project submit',data:{payload,apiBase:import.meta.env.VITE_API_URL||null},timestamp:Date.now()})}).catch(()=>{});
-    // #endregion
     try {
       await createProject(payload)
-      // #region agent log
-      fetch('http://127.0.0.1:7521/ingest/e15d7e41-4d5a-409d-8114-fde84331ac9b',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'dc6f79'},body:JSON.stringify({sessionId:'dc6f79',runId:'post-fix',hypothesisId:'C',location:'ProjectForm.tsx:success',message:'create project succeeded',data:{},timestamp:Date.now()})}).catch(()=>{});
-      // #endregion
       onCreated()
       onClose()
     } catch (error) {
-      // #region agent log
-      fetch('http://127.0.0.1:7521/ingest/e15d7e41-4d5a-409d-8114-fde84331ac9b',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'dc6f79'},body:JSON.stringify({sessionId:'dc6f79',runId:'post-fix',hypothesisId:'A',location:'ProjectForm.tsx:catch',message:'create project failed',data:{errorName:error instanceof Error?error.name:'unknown',errorMessage:error instanceof Error?error.message:String(error),isApiError:error instanceof Error&&error.name==='ApiError'},timestamp:Date.now()})}).catch(()=>{});
-      // #endregion
       setApiError(error instanceof Error ? error.message : 'Aanmaken mislukte.')
     } finally {
       setSaving(false)

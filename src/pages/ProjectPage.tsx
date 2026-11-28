@@ -37,13 +37,11 @@ export function ProjectPage() {
     document.title = project ? `${project.name} · Werkbord` : 'Project · Werkbord'
   }, [project])
 
-  const [seenProjectId, setSeenProjectId] = useState(projectId)
-  if (seenProjectId !== projectId) {
-    setSeenProjectId(projectId)
+  useEffect(() => {
     setSelectedTaskId(null)
     setCreateOpen(false)
     setActionError(null)
-  }
+  }, [projectId])
 
   async function runTaskAction(taskId: number, action: () => Promise<unknown>) {
     setBusyTaskId(taskId)
