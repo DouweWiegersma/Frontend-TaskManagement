@@ -6,3 +6,6 @@ export const primaryButtonClass =
 
 export const quietButtonClass =
   'inline-flex items-center justify-center rounded-full border border-line bg-panel px-3 py-1.5 text-sm text-ink transition hover:border-copper hover:bg-rail/50 disabled:cursor-not-allowed disabled:opacity-40'
+
+export const dangerButtonClass =
+  'inline-flex items-center justify-center rounded-full border border-accent-2/50 bg-panel px-3 py-1.5 text-sm text-accent-2 transition hover:border-accent-2 hover:bg-accent-2/10 disabled:cursor-not-allowed disabled:opacity-40'

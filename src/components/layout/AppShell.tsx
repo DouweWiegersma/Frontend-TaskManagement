@@ -21,28 +21,77 @@ export function AppShell() {
         </NavLink>
 
         <nav className="mt-8" aria-label="Projecten">
-          <p className="mb-2 text-xs uppercase tracking-[0.16em] text-muted">Projecten</p>
-          <div className="grid gap-1">
-            <NavLink
-              to="/"
-              end
-              className={({ isActive }) =>
-                `rounded-xl px-3 py-2 text-sm ${isActive ? 'bg-copper text-white' : 'hover:bg-rail/70'}`
-              }
-            >
-              Alle projecten
-            </NavLink>
-            {(projects ?? []).map((project) => (
-              <NavLink
-                key={project.projectId}
-                to={`/projects/${project.projectId}`}
-                className={({ isActive }) =>
-                  `truncate rounded-xl px-3 py-2 text-sm ${isActive ? 'bg-copper text-white' : 'hover:bg-rail/70'}`
-                }
-              >
-                {project.name}
-              </NavLink>
-            ))}
+          <p className="mb-2 text-xs uppercase tracking-[0.16em] text-muted">Navigatie</p>
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              `flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm transition ${
+                isActive
+                  ? 'border-copper bg-copper text-white shadow-sm shadow-copper/25'
+                  : 'border-line bg-panel/60 hover:border-copper/50 hover:bg-rail/70'
+              }`
+            }
+          >
+            <span className="grid h-5 w-5 shrink-0 grid-cols-2 gap-0.5" aria-hidden="true">
+              <span className="rounded-[2px] bg-current opacity-80" />
+              <span className="rounded-[2px] bg-current opacity-50" />
+              <span className="rounded-[2px] bg-current opacity-50" />
+              <span className="rounded-[2px] bg-current opacity-80" />
+            </span>
+            <span>
+              <span className="block font-medium leading-tight">Alle projecten</span>
+              <span className="block text-[11px] leading-tight opacity-80">Overzicht</span>
+            </span>
+          </NavLink>
+
+          <div className="mt-5">
+            <p className="mb-2 flex items-baseline justify-between gap-2 text-xs uppercase tracking-[0.16em] text-muted">
+              <span>Borden</span>
+              <span className="normal-case tracking-normal text-muted/80">
+                {(projects ?? []).length}
+              </span>
+            </p>
+            <div className="grid gap-0.5 border-l border-line pl-2">
+              {(projects ?? []).length === 0 ? (
+                <p className="px-2 py-2 text-sm text-muted">Nog geen projecten</p>
+              ) : null}
+              {(projects ?? []).map((project) => {
+                const taskCount = project.tasks?.length ?? 0
+                return (
+                  <NavLink
+                    key={project.projectId}
+                    to={`/projects/${project.projectId}`}
+                    className={({ isActive }) =>
+                      `group relative truncate rounded-lg px-2.5 py-2 text-sm transition ${
+                        isActive
+                          ? 'bg-ink text-paper'
+                          : 'text-ink hover:bg-rail/70'
+                      }`
+                    }
+                  >
+                    {({ isActive }) => (
+                      <>
+                        <span
+                          className={`absolute top-1/2 left-0 h-4 w-0.5 -translate-y-1/2 rounded-full ${
+                            isActive ? 'bg-accent-2' : 'bg-transparent group-hover:bg-copper/40'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span className="block truncate font-medium leading-tight">{project.name}</span>
+                        <span
+                          className={`block text-[11px] leading-tight ${
+                            isActive ? 'text-paper/70' : 'text-muted'
+                          }`}
+                        >
+                          {taskCount === 1 ? '1 taak' : `${taskCount} taken`} · bord
+                        </span>
+                      </>
+                    )}
+                  </NavLink>
+                )
+              })}
+            </div>
           </div>
         </nav>
 

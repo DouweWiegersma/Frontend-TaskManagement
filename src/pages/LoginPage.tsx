@@ -40,8 +40,13 @@ export function LoginPage() {
           aria-hidden="true"
         />
         <div className="relative w-full max-w-sm rounded-3xl border border-line bg-panel/95 p-6 shadow-lg shadow-ink/10 backdrop-blur-sm">
+          <div className="mb-5 flex gap-1.5" aria-hidden="true">
+            <span className="h-1.5 w-6 rounded-full bg-copper" />
+            <span className="h-1.5 w-6 rounded-full bg-accent-3" />
+            <span className="h-1.5 w-6 rounded-full bg-accent-2" />
+          </div>
           <h2 className="font-serif text-3xl">Inloggen</h2>
-          <p className="mt-2 text-sm text-muted">Keycloak geeft het token. De API op poort 9090 leest dat token.</p>
+          <p className="mt-2 text-sm text-muted">Welkom terug op Werkbord.</p>
           {error ? (
             <p className="mt-4 text-sm text-copper-dark" role="alert">
               {error}
@@ -53,7 +58,7 @@ export function LoginPage() {
             onClick={login}
             disabled={!ready || Boolean(error)}
           >
-            {ready ? 'Ga naar Keycloak' : 'Sessie controleren'}
+            {ready ? 'Doorgaan' : 'Sessie controleren'}
           </button>
         </div>
       </section>

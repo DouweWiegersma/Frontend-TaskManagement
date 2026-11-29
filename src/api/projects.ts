@@ -15,3 +15,7 @@ export function createProject(body: ProjectRequest): Promise<Project> {
     body: JSON.stringify(body),
   })
 }
+
+export function deleteProject(id: number): Promise<void> {
+  return api<void>(`/v1/project/${id}`, { method: 'DELETE' })
+}

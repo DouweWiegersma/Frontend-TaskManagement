@@ -55,15 +55,20 @@ export function TaskForm({ projectId, defaultAssignee, onClose, onCreated }: Tas
   }
 
   return (
-    <form className="grid gap-4" onSubmit={onSubmit} noValidate>
+    <form className="grid gap-3" onSubmit={onSubmit} noValidate>
       {apiError ? <ErrorNote message={apiError} /> : null}
       <Field label="Titel" error={errors.title}>
-        <input className={fieldClass} value={title} onChange={(event) => setTitle(event.target.value)} />
+        <input className={fieldClass} value={title} onChange={(event) => setTitle(event.target.value)} autoFocus />
       </Field>
       <Field label="Omschrijving" error={errors.description}>
-        <textarea className={`${fieldClass} min-h-28`} value={description} onChange={(event) => setDescription(event.target.value)} />
+        <textarea
+          className={`${fieldClass} min-h-0 resize-none`}
+          rows={3}
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+        />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3">
         <Field label="Prioriteit">
           <select className={fieldClass} value={priority} onChange={(event) => setPriority(event.target.value as Priority)}>
             {priorities.map((item) => (

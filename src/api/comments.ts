@@ -7,3 +7,7 @@ export function createComment(body: CommentRequest): Promise<Comment> {
     body: JSON.stringify(body),
   })
 }
+
+export function deleteComment(id: number): Promise<void> {
+  return api<void>(`/v1/comment/${id}`, { method: 'DELETE' })
+}

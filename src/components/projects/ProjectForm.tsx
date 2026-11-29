@@ -42,15 +42,20 @@ export function ProjectForm({ onClose, onCreated }: { onClose: () => void; onCre
   }
 
   return (
-    <form className="grid gap-4" onSubmit={onSubmit} noValidate>
+    <form className="grid gap-3" onSubmit={onSubmit} noValidate>
       {apiError ? <ErrorNote message={apiError} /> : null}
       <Field label="Naam" error={errors.name}>
-        <input className={fieldClass} value={name} onChange={(event) => setName(event.target.value)} />
+        <input className={fieldClass} value={name} onChange={(event) => setName(event.target.value)} autoFocus />
       </Field>
       <Field label="Omschrijving" error={errors.description}>
-        <textarea className={`${fieldClass} min-h-28`} value={description} onChange={(event) => setDescription(event.target.value)} />
+        <textarea
+          className={`${fieldClass} min-h-0 resize-none`}
+          rows={3}
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+        />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3">
         <Field label="Start">
           <input className={fieldClass} type="date" value={start} onChange={(event) => setStart(event.target.value)} />
         </Field>
@@ -58,7 +63,7 @@ export function ProjectForm({ onClose, onCreated }: { onClose: () => void; onCre
           <input className={fieldClass} type="date" value={end} onChange={(event) => setEnd(event.target.value)} />
         </Field>
       </div>
-      <button type="submit" className={primaryButtonClass} disabled={saving}>
+      <button type="submit" className={`${primaryButtonClass} mt-1`} disabled={saving}>
         {saving ? 'Opslaan…' : 'Project aanmaken'}
       </button>
     </form>

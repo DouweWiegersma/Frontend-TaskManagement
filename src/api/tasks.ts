@@ -27,3 +27,7 @@ export function nextPriority(id: number): Promise<Task> {
 export function prevPriority(id: number): Promise<Task> {
   return api<Task>(`/v1/task/${id}/prev-priority`, { method: 'PATCH' })
 }
+
+export function deleteTask(id: number): Promise<void> {
+  return api<void>(`/v1/task/${id}`, { method: 'DELETE' })
+}

@@ -1,12 +1,12 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '../../auth/auth-context.ts'
-import { getTask } from '../../api/tasks.ts'
+import { deleteTask, getTask } from '../../api/tasks.ts'
 import { CommentForm } from '../comments/CommentForm.tsx'
 import { CommentList } from '../comments/CommentList.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { displayDate } from '../../lib/dates.ts'
 import { canStepPriority, canStepStatus, priorityLabel, statusLabel } from '../../lib/labels.ts'
-import { quietButtonClass } from '../../lib/styles.ts'
+import { dangerButtonClass, quietButtonClass } from '../../lib/styles.ts'
 import { ErrorNote, LoadingBlock } from '../ui/States.tsx'
 
 type TaskDrawerProps = {
@@ -14,6 +14,7 @@ type TaskDrawerProps = {
   busy: boolean
   onClose: () => void
   onChanged: () => void
+  onDeleted: () => void
   onPrevStatus: () => void
   onNextStatus: () => void
   onPrevPriority: () => void
@@ -25,6 +26,7 @@ export function TaskDrawer({
   busy,
   onClose,
   onChanged,
+  onDeleted,
   onPrevStatus,
   onNextStatus,
   onPrevPriority,
@@ -33,6 +35,21 @@ export function TaskDrawer({
   const { username } = useAuth()
   const load = useCallback(() => getTask(taskId), [taskId])
   const { data: task, loading, error, reload } = useAsync(load)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
+
+  async function onDeleteTask() {
+    if (!window.confirm('Deze taak en alle reacties verwijderen?')) return
+    setDeleting(true)
+    setDeleteError(null)
+    try {
+      await deleteTask(taskId)
+      onDeleted()
+    } catch (err) {
+      setDeleteError(err instanceof Error ? err.message : 'Taak verwijderen mislukte.')
+      setDeleting(false)
+    }
+  }
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -93,22 +110,26 @@ export function TaskDrawer({
               </div>
             </dl>
             <div className="flex flex-wrap gap-2">
-              <button type="button" className={quietButtonClass} disabled={busy || !canStepPriority(task.priority, 'prev')} onClick={onPrevPriority}>
+              <button type="button" className={quietButtonClass} disabled={busy || deleting || !canStepPriority(task.priority, 'prev')} onClick={onPrevPriority}>
                 Lager
               </button>
-              <button type="button" className={quietButtonClass} disabled={busy || !canStepPriority(task.priority, 'next')} onClick={onNextPriority}>
+              <button type="button" className={quietButtonClass} disabled={busy || deleting || !canStepPriority(task.priority, 'next')} onClick={onNextPriority}>
                 Hoger
               </button>
-              <button type="button" className={quietButtonClass} disabled={busy || !canStepStatus(task.status, 'prev')} onClick={onPrevStatus}>
+              <button type="button" className={quietButtonClass} disabled={busy || deleting || !canStepStatus(task.status, 'prev')} onClick={onPrevStatus}>
                 Terug
               </button>
-              <button type="button" className={quietButtonClass} disabled={busy || !canStepStatus(task.status, 'next')} onClick={onNextStatus}>
+              <button type="button" className={quietButtonClass} disabled={busy || deleting || !canStepStatus(task.status, 'next')} onClick={onNextStatus}>
                 Verder
               </button>
+              <button type="button" className={dangerButtonClass} disabled={busy || deleting} onClick={onDeleteTask}>
+                {deleting ? 'Verwijderen…' : 'Verwijder taak'}
+              </button>
             </div>
+            {deleteError ? <ErrorNote message={deleteError} /> : null}
             <section className="grid gap-3">
               <h3 className="font-serif text-2xl">Reacties</h3>
-              <CommentList comments={task.comments ?? []} />
+              <CommentList comments={task.comments ?? []} onChanged={onChanged} />
               <CommentForm taskId={task.taskId} userId={username} onCreated={onChanged} />
             </section>
           </div>
